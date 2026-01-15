@@ -93,7 +93,10 @@ export class ModuleInstance extends InstanceBase<ModuleConfig> implements IobPus
 
 	async init(config: ModuleConfig): Promise<void> {
 		this.config = config
-
+		if (!this.config.host) {
+			this.updateStatus(InstanceStatus.BadConfig, 'No host configured')
+			return
+		}
 		this.log('info', `Trying to connect to ${config.protocol}://${config.host}:${config.port} ...`)
 
 		this.connected = await this.tryConnectAsync()
