@@ -14,10 +14,10 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			label: 'Protocol',
 			width: 8,
 			choices: [
-				{ id: 'ws', label: 'ws' },
-				{ id: 'wss', label: 'WSS' },
+				{ id: 'ws', label: 'unsecured' },
+				{ id: 'wss', label: 'secured' },
 			],
-			default: 'wss',
+			default: 'ws',
 		},
 		{
 			type: 'textinput',
@@ -33,7 +33,7 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			width: 4,
 			min: 1,
 			max: 65535,
-			default: 8444,
+			default: 8084,
 		},
 	]
 }
